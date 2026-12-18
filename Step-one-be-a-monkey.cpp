@@ -489,7 +489,7 @@ bool division_check(int a, int b, int c, int d){
     }
 }
 
-signed main(){
+signed main(){//delicious: https://github.com/cs4fun-classRepos/thu6pm/blob/main/template/acm.md
     if(DEBUG){
         freopen("test.in", "r", stdin);
         freopen("test.out", "w", stdout);
