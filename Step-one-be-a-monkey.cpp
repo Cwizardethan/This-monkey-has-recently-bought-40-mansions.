@@ -498,7 +498,29 @@ signed main(){//delicious: https://github.com/cs4fun-classRepos/thu6pm/blob/main
         ios_base::sync_with_stdio(false);
         cin.tie(NULL);
     }
-    int n;
-    cin>>n;
-    cout<<n<<endl;
+    int n, m;
+    cin>>n>>m;
+    vector<int> arr(n);
+    for(int i = 0; i < n; i++){
+        cin>>arr[i];
+    }
+    int ans = 0;
+    bool good = true;
+    int i = 0;
+    while(i < n){
+        int use = -1;
+        for(int j = min(n - 1, i + m - 1); j >= max(0ll, i - m + 1); j--){
+            if(arr[j] == 1){
+                use = j;
+                continue;
+            }
+        }
+        if(use == -1){
+            good = false;
+            break;
+        }
+        ans++;
+        i = use + m;
+    }
+    cout<<(good ? ans : -1)<<endl;
 }
